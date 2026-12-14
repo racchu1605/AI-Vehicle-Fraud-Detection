@@ -5,55 +5,23 @@
 
 ## Technology Stack
 
-- **Frontend:** React.js 18 + Vite 5 + Recharts + Lucide Icons (Dark Navy Blue & White Theme)
+- **Frontend:** React.js 18 + Vite 5 + Recharts + Lucide Icons
 - **Backend:** Python + FastAPI + Uvicorn + ReportLab + PyJWT
-- **AI / Computer Vision:** YOLOv8 (`ultralytics`) + OpenCV (`opencv-python-headless`) + EasyOCR (`easyocr`) with documented deterministic OpenCV morphological & manual fallback
-- **Database:** SQLite (`backend/data/traffic_system.db`)
+- **AI / Computer Vision:** YOLOv8 + OpenCV + EasyOCR
+- **Database:** SQLite
 - **Blockchain:** Persistent Python SHA-256 hash-linked ledger with Genesis Block and tamper detection
 
 ## Project Structure
 
-```text
-smart-traffic-anpr-blockchain/
-├── backend/
-│   ├── app/
-│   │   ├── ai/detector.py              # YOLOv8 + OpenCV + EasyOCR pipeline + fallbacks
-│   │   ├── api/                        # FastAPI routers (auth, vehicles, detection, blockchain, reports, dashboard)
-│   │   ├── blockchain/ledger.py        # SHA-256 hash-linked blockchain & tamper detection
-│   │   ├── core/                       # Configuration & JWT security
-│   │   ├── db/database.py              # SQLite schema, sample records & genesis block
-│   │   ├── models/schemas.py           # Pydantic schemas
-│   │   ├── services/                   # Fraud engine, verification orchestrator, PDF/CSV report service
-│   │   ├── utils/sample_generator.py   # Synthetic Indian vehicle & HSRP plate test generator
-│   │   └── main.py                     # FastAPI application entrypoint
-│   ├── tests/test_backend.py           # Automated pytest suite
-│   ├── init_db.py                      # Standalone DB & sample generator script
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/                 # Layout, StatusBadge, VerificationDetailModal
-│   │   ├── context/AuthContext.jsx     # Protected route & JWT auth provider
-│   │   ├── pages/                      # Login, Dashboard, Detection, Verification, Fraud, Records, Monitoring, Blockchain, Reports, Settings
-│   │   ├── services/api.js             # Fetch API client & protected file downloader
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-├── sample_data/
-│   ├── indian_vehicles_sample.json
-│   ├── indian_vehicles_sample.csv
-│   └── images/                         # 7 auto-generated Indian HSRP plate test images
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── API_DOCUMENTATION.md
-│   └── TESTING.md
-└── README.md
-```
+- `backend/` – FastAPI backend, AI detection, APIs, blockchain and database.
+- `frontend/` – React application and dashboard.
+- `sample_data/` – Synthetic Indian vehicle records and sample number plate images.
+- `docs/` – Architecture, API documentation and testing guides.
+- `README.md` – Project documentation.
 
-## Exact Commands to Run on Windows (PowerShell)
+## Run the Project on Windows
 
-### 1. Backend Setup & Execution
+### Backend
 
 ```powershell
 cd backend
@@ -63,11 +31,11 @@ python -m venv .venv
 .\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Backend API Docs (Swagger UI): `http://127.0.0.1:8000/docs`
+Backend API documentation: http://127.0.0.1:8000/docs
 
-### 2. Frontend Setup & Execution
+### Frontend
 
-Open a second PowerShell terminal:
+Open a second terminal:
 
 ```powershell
 cd frontend
@@ -75,17 +43,25 @@ npm install
 npm run dev
 ```
 
-Frontend Application URL: `http://localhost:5173`
+Frontend: http://localhost:5173
 
-### 3. Default Administrator Login
+## Default Administrator Login
 
-- **Username:** `admin`
-- **Password:** `Admin@2026`
+- Username: `admin`
+- Password: `Admin@2026`
 
-## Key Features & Academic Safeguards
+Change the demo password before any public deployment.
 
-1. **AI Detection with Fallback:** Uses custom YOLOv8 weights if placed at `backend/weights/license_plate_yolov8.pt`, otherwise uses `yolov8n.pt` vehicle detection + OpenCV morphological license plate localization, or pure OpenCV fallback if offline.
-2. **EasyOCR + Manual Correction:** Displays real OCR confidence and supports inline manual OCR correction + blockchain-logged re-verification.
-3. **Uncertain OCR Policy:** Low-confidence OCR results (below configurable threshold, default `65%`) are routed to `MANUAL REVIEW` and are **never** classified as `FRAUD ALERT` based only on uncertain OCR.
-4. **SHA-256 Blockchain Tamper Detection:** Every verification is hashed and linked to the previous block's SHA-256 digest. Includes a safe live tamper-detection demonstration in the Blockchain Explorer.
-5. **PDF & CSV Reporting:** Export individual vehicle verification certificates (PDF), summary audit reports (PDF), and full CSV verification logs.
+## Key Features
+
+1. AI-based vehicle and number plate detection.
+2. Number plate text recognition using EasyOCR.
+3. Vehicle record verification using synthetic Indian vehicle records.
+4. Fraud detection and manual review for uncertain OCR results.
+5. SHA-256 blockchain-based verification records.
+6. Traffic monitoring dashboard.
+7. PDF and CSV report generation.
+
+## Academic Scope
+
+This is a software-based academic prototype. It uses synthetic vehicle records and does not connect to live government VAHAN or RTO databases.
