@@ -1,0 +1,13 @@
+registration_number,vehicle_model,manufacturer,colour,vehicle_type,fuel_type,registration_status,rto_location,registration_year
+KA01AB1234,City ZX,Honda,White,Car,Petrol,ACTIVE,"Koramangala RTO, Bengaluru (Fictional Sample)",2022
+MH12DE5678,Nexon EV Max,Tata,Blue,SUV,Electric,ACTIVE,"Pune Central RTO (Fictional Sample)",2023
+DL04CA9012,Creta SX,Hyundai,Silver,SUV,Diesel,ACTIVE,"Janakpuri Zonal Office, Delhi (Fictional Sample)",2021
+TN09XY4321,Swift VXi,Maruti Suzuki,Red,Car,Petrol,ACTIVE,"Chennai West RTO (Fictional Sample)",2020
+KA05MN7788,XUV700 AX7,Mahindra,Black,SUV,Diesel,SUSPENDED,"Jayanagar RTO, Bengaluru (Fictional Sample)",2022
+TS07EF3456,Classic 350,Royal Enfield,Green,Motorcycle,Petrol,ACTIVE,"Kondapur RTA, Hyderabad (Fictional Sample)",2023
+GJ01KL8899,Innova Crysta,Toyota,Grey,SUV,Diesel,EXPIRED,"Ahmedabad RTO (Fictional Sample)",2010
+UP16PQ2468,Eeco Cargo,Maruti Suzuki,White,Van,CNG,BLACKLISTED,"Noida ARTO (Fictional Sample)",2019
+KL07UV9753,Seltos HTX,Kia,White,SUV,Petrol,ACTIVE,"Ernakulam RTO (Fictional Sample)",2024
+WB02RS1357,Prima 5530.S,Tata,Yellow,Truck,Diesel,ACTIVE,"Kolkata Beltala RTO (Fictional Sample)",2021
+RJ14CD6543,Activa 6G,Honda,Blue,Motorcycle,Petrol,ACTIVE,"Jaipur RTO (Fictional Sample)",2022
+23BH4512AA,Harrier XZ+,Tata,Black,SUV,Diesel,ACTIVE,"Bharat Series Central Registry (Fictional Sample)",2023
